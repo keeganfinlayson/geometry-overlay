@@ -60,7 +60,7 @@ legacyRoot.after(lab);
 const board=$('#geoBoard'),measure=$('#geoMeasure'),grid=$('#geoGrid'),action=$('#geoAction'),info=$('#geoInfo');
 const state={space:'overlay',kind:'sum',vertices:[P(240,335),P(660,335),P(420,105)],lengths:[6,5,4],hinges:[-1.0,-2.1],progress:0,explain:false};
 let drag=null,animation=0;
-const scale=40,base=()=>[P(450-state.lengths[0]*scale/2,365),P(450+state.lengths[0]*scale/2,365)];
+const scale=24,base=()=>[P(450-state.lengths[0]*scale/2,240),P(450+state.lengths[0]*scale/2,240)];
 function angles(v){return v.map((p,i)=>{const a=v[(i+1)%3],b=v[(i+2)%3],u=P(a.x-p.x,a.y-p.y),w=P(b.x-p.x,b.y-p.y);return Math.acos(clamp((u.x*w.x+u.y*w.y)/(Math.hypot(u.x,u.y)*Math.hypot(w.x,w.y)||1),-1,1));})}
 function wedgeParams(v,i){const p=v[i],a=v[(i+1)%3],b=v[(i+2)%3];let start=Math.atan2(a.y-p.y,a.x-p.x),end=Math.atan2(b.y-p.y,b.x-p.x);let d=(end-start+Math.PI*3)%(2*Math.PI)-Math.PI;if(d<0){start=end;d=-d}return {start,d}}
 function wedge(p,start,d,r,color,opacity=1){
@@ -100,9 +100,9 @@ const c=clamp((b*b+l*l-r*r)/(2*b*l),-1,1);
 const d=clamp((b*b+r*r-l*l)/(2*b*r),-1,1);
 return [-Math.acos(c),-Math.PI+Math.acos(d)];
 }
-function relation(){const l=[...state.lengths].sort((a,b)=>a-b),gap=l[0]+l[1]-l[2];return {l,gap:Math.abs(gap)<1e-8?0:gap}}
+function relation(){const order=[0,1,2].sort((a,b)=>state.lengths[a]-state.lengths[b]),l=order.map(i=>state.lengths[i]),gap=l[0]+l[1]-l[2];return {l,order,gap:Math.abs(gap)<1e-8?0:gap}}
 function drawInequality(){
-const [a,b]=base(),[c,d]=tips(),{l,gap}=relation();
+const [a,b]=base(),[c,d]=tips(),{l,order,gap}=relation();
 line(a,b,colors[0],8);line(a,c,colors[1],8);line(b,d,colors[2],8);
 const joined=dist(c,d)<.8;
 if(!joined)line(c,d,'#a0aeb8',2,{'stroke-dasharray':'5 6'});
@@ -114,9 +114,9 @@ node('circle',{cx:b.x,cy:b.y,r:7,fill:'#fff',stroke:colors[0],'stroke-width':3},
 handle(c,0,colors[1],'');handle(d,1,colors[2],'');
 if(state.explain){
 const x=110,y=465,s=26;
-line(P(x,y),P(x+l[2]*s,y),'#547386',7);
-line(P(x,y+27),P(x+l[0]*s,y+27),colors[1],7);
-line(P(x+l[0]*s,y+27),P(x+(l[0]+l[1])*s,y+27),colors[2],7);
+line(P(x,y),P(x+l[2]*s,y),colors[order[2]],7);
+line(P(x,y+27),P(x+l[0]*s,y+27),colors[order[0]],7);
+line(P(x+l[0]*s,y+27),P(x+(l[0]+l[1])*s,y+27),colors[order[1]],7);
 if(measure.checked)txt(board,650,482,fmt(l[0])+' + '+fmt(l[1])+(gap>0?' > ':gap<0?' < ':' = ')+fmt(l[2]),{class:'big'});
 }
 info.textContent=state.explain?(gap>0?'The two shorter rods together are longer than the longest. A triangle can close.':gap===0?'The rods can meet only in a straight line. There is no enclosed triangle.':'The two shorter rods together cannot reach the length of the longest. No triangle can close.'):(joined?'The endpoints meet. Change a rod length or pull a hinge apart.':'Swing the two hinged rods by dragging their tips. Change their lengths and see whether they can meet.');
@@ -130,10 +130,10 @@ function tryClose(){state.explain=true;animate(state.hinges.slice(),closeSolutio
 function reset(){cancelAnimationFrame(animation);state.vertices=[P(240,335),P(660,335),P(420,105)];state.lengths=[6,5,4];state.hinges=[-1,-2.1];state.progress=0;state.explain=false;syncLengths();action.textContent=state.kind==='sum'?'Bring angles together':'Compare lengths';render()}
 function syncLengths(){lab.querySelectorAll('[data-length]').forEach(n=>{n.value=state.lengths[+n.dataset.length];n.nextElementSibling.value=fmt(+n.value)})}
 function setKind(kind){cancelAnimationFrame(animation);state.kind=kind;drag=null;lab.querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===kind)));$('#geoLengthBar').hidden=kind==='sum';action.textContent=kind==='sum'?(state.progress>.5?'Return angles':'Bring angles together'):(state.explain?'Hide comparison':'Compare lengths');render()}
-nav.addEventListener('click',e=>{const b=e.target.closest('[data-space]');if(!b)return;state.space=b.dataset.space;const old=state.space==='overlay';legacyRoot.hidden=!old;[legacyMode,legacyActions,legacyMore].forEach(n=>n.hidden=!old);lab.hidden=old;nav.querySelectorAll('button').forEach(n=>n.setAttribute('aria-pressed',String(n===b)));if(!old)render()});
+nav.addEventListener('click',e=>{const b=e.target.closest('[data-space]');if(!b)return;state.space=b.dataset.space;const old=state.space==='overlay';legacyRoot.hidden=!old;[legacyMode,legacyActions,legacyMore].forEach(n=>n.hidden=!old);lab.hidden=old;nav.querySelectorAll('button').forEach(n=>n.setAttribute('aria-pressed',String(n===b)));if(!old)render();else{cancelAnimationFrame(animation);drag=null;}});
 lab.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>setKind(b.dataset.kind));
 measure.onchange=grid.onchange=render;
-action.onclick=()=>{if(state.kind==='sum'){const end=state.progress>.5?0:1;action.textContent=end?'Return angles':'Bring angles together';animate([state.progress],[end],v=>state.progress=v[0])}else{state.explain=!state.explain;action.textContent=state.explain?'Hide comparison':'Compare lengths';render()}};
+action.onclick=()=>{if(state.kind==='sum'){const end=action.textContent==='Return angles'?0:1;action.textContent=end?'Return angles':'Bring angles together';animate([state.progress],[end],v=>state.progress=v[0])}else{state.explain=!state.explain;action.textContent=state.explain?'Hide comparison':'Compare lengths';render()}};
 $('#geoTry').onclick=()=>{tryClose();action.textContent='Hide comparison'};
 $('#geoReset').onclick=reset;
 lab.querySelectorAll('[data-length]').forEach(n=>n.oninput=()=>{cancelAnimationFrame(animation);state.lengths[+n.dataset.length]=+n.value;n.nextElementSibling.value=fmt(+n.value);render()});
