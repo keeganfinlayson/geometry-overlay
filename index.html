@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Geometry Overlay v4.3.4 · Workbench</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Geometry Overlay v4.4 · Workbench</title><style>
 :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#263e4e;background:#f3f6f9;font-synthesis:none}
 *{box-sizing:border-box}body{margin:0;min-height:100vh}button,input{font:inherit}button{cursor:pointer;border:1px solid #d3dfe8;background:#fff;color:#345365;border-radius:9px;padding:8px 11px;font-size:12px;font-weight:650;transition:background .12s,border-color .12s}button:hover{background:#eaf5fa;border-color:#aac9d9}button:focus-visible,summary:focus-visible{outline:3px solid #68a9d3;outline-offset:2px}button:disabled{cursor:default;opacity:.35}.appShell{margin:auto;max-width:1640px;min-height:100vh;padding:12px 14px;display:flex;flex-direction:column;gap:10px}.appHeader{display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:baseline;gap:11px}.brand h1{margin:0;font-size:19px;letter-spacing:-.5px;color:#1b3446}.version{font-size:11px;font-weight:600;color:#8a9aa5}.headerActions,.minorActions,.tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.primary{background:#183d55;color:#fff;border-color:#183d55}.primary:hover{background:#245873;color:#fff}.toolStrip{background:#fff;border:1px solid #dde5eb;border-radius:12px;padding:9px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.tools{gap:5px}.tool{display:flex;align-items:center;gap:8px;padding:8px 11px;border-color:transparent;font-size:13px;white-space:nowrap}.tool svg{width:27px;height:22px;flex:none}.tool.active{color:#25628d;background:#e9f3fa;border-color:#b4d5e7;box-shadow:inset 0 0 0 1px #dbeaf2}.tool[data-tool="triangle"].active{color:#5c4a9b}.divider{width:1px;height:29px;background:#e2e9ef;margin:0 5px}.smallLabel{font-size:11px;color:#8193a0;font-weight:700;letter-spacing:.05em;text-transform:uppercase}.stage{background:white;border:1px solid #d6e3eb;border-radius:14px;overflow:hidden;box-shadow:0 12px 40px #36536b09;display:flex;flex-direction:column;flex:1;min-height:460px}.stageHeading{height:43px;padding:0 15px;display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid #e8edf1}.scene-name{font-size:13px;font-weight:700;color:#2f5066}.hint{font-size:12px;color:#718698;text-align:right}.drawing{position:relative;flex:1;min-height:430px;display:flex;align-items:center;justify-content:center;background:#fff}#board{width:100%;height:min(73vh,calc(100vw * .61));min-height:420px;display:block;touch-action:none;user-select:none;background:#fff}.stageFoot{min-height:43px;border-top:1px solid #e8edf1;padding:10px 15px;display:flex;align-items:center;justify-content:space-between;gap:16px}.selectionInfo{font-size:12px;color:#516b7c}.snapInfo{font-size:12px;color:#16806e;font-weight:650;min-width:140px;text-align:right}.more{margin-left:auto;background:#fff;border:1px solid #dde6ec;border-radius:10px;padding:7px 12px;max-width:100%}.more summary{font-size:12px;color:#698396;font-weight:650;cursor:pointer}.moreButtons{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}footer{text-align:center;color:#8fa1ae;font-size:11px;padding-bottom:2px}
 .diagram{stroke:#4f6575;stroke-width:3.2;fill:none;stroke-linecap:round}.aux{stroke:#9dacb8;stroke-width:2;fill:none;stroke-linecap:round}.scene-point{fill:#111;stroke:#111;stroke-width:1;pointer-events:none}.scene-label{fill:#385568;font:700 22px Georgia,serif;pointer-events:none}
@@ -109,7 +109,7 @@
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b0deb9e26d5b4ab8afbd2ccc45627468"}'></script>
 <!-- End Cloudflare Web Analytics -->
 </head><body><main class="appShell">
-<header class="appHeader"><div class="brand"><h1>Geometry Overlay</h1><span class="version">v4.3.4 · Workbench</span></div><nav class="modeTabs" aria-label="Workspace mode"><button id="modeBuild" class="modeButton active" aria-pressed="true">✎ Build</button><button id="modeAnalyze" class="modeButton" aria-pressed="false">◎ Analyze</button></nav><div class="headerActions"><button id="undo" title="Undo (Ctrl+Z)">Undo</button><button id="redo" title="Redo (Ctrl+Shift+Z)">Redo</button><button id="snapToggle" class="primary" title="Toggle snapping. Hold Alt while dragging to temporarily ignore snapping.">Snap: on</button></div></header>
+<header class="appHeader"><div class="brand"><h1>Geometry Overlay</h1><span class="version">v4.4 · Workbench</span></div><nav class="modeTabs" aria-label="Workspace mode"><button id="modeBuild" class="modeButton active" aria-pressed="true">✎ Build</button><button id="modeAnalyze" class="modeButton" aria-pressed="false">◎ Analyze</button></nav><div class="headerActions"><button id="undo" title="Undo (Ctrl+Z)">Undo</button><button id="redo" title="Redo (Ctrl+Shift+Z)">Redo</button><button id="snapToggle" class="primary" title="Toggle snapping. Hold Alt while dragging to temporarily ignore snapping.">Snap: on</button></div></header>
 <div class="mainWorkspace" id="workspaceRoot">
 <aside class="sidePanel" aria-label="Geometry tools">
  <section class="panelSection"><h2 class="panelTitle">Build <span class="mutedStatus">(draw your own)</span></h2>
@@ -161,7 +161,7 @@
  <button id="exportJson">Export diagram JSON</button><button id="importJson">Import diagram JSON</button><button id="exportSvg">Export diagram SVG</button>
  <input id="jsonFile" type="file" accept=".json,application/json" hidden>
 </div></details>
-<footer>Geometry Overlay v4.3.4 · © 2026 Keegan Finlayson</footer></main><script>
+<footer>Geometry Overlay v4.4 · © 2026 Keegan Finlayson</footer></main><script>
 'use strict';
 const BOARD_BOUNDS={xmin:30,xmax:970,ymin:30,ymax:590};
 const insideBoard=p=>p.x>=BOARD_BOUNDS.xmin&&p.x<=BOARD_BOUNDS.xmax&&p.y>=BOARD_BOUNDS.ymin&&p.y<=BOARD_BOUNDS.ymax;
@@ -893,7 +893,7 @@ const lab=document.createElement('section');lab.id='geoLab';lab.hidden=true;
 lab.innerHTML=`
 <div class="geoTop">
 <button data-kind="sum" aria-pressed="true">Angle sum</button><button data-kind="inequality" aria-pressed="false">Triangle inequality</button>
-<span class="grow"></span><label><input id="geoMeasure" type="checkbox"> Measurements</label><label><input id="geoGrid" type="checkbox"> Grid & snap</label>
+<button data-kind="opposite" aria-pressed="false">Side–angle</button><button data-kind="aa" aria-pressed="false">AA similarity</button><span class="grow"></span><label><input id="geoMeasure" type="checkbox"> Measurements</label><label><input id="geoGrid" type="checkbox"> Grid & snap</label>
 <button id="geoAction">Bring angles together</button><button id="geoReset">Reset</button>
 </div>
 <div class="geoTop" id="geoLengthBar" hidden><div class="geoLengths">
@@ -901,11 +901,11 @@ lab.innerHTML=`
 <label>Left <input data-length="1" type="range" min="1" max="20" step=".1" value="9"><output>9</output></label>
 <label>Right <input data-length="2" type="range" min="1" max="20" step=".1" value="8"><output>8</output></label>
 </div><span class="grow"></span><button id="geoTry">Try closing</button></div>
-<div class="geoStage"><svg id="geoBoard" viewBox="0 0 900 520" aria-label="Interactive triangle. Drag the vertices or hinged rods." role="group"></svg><div id="geoInfo" aria-live="polite"></div></div>`;
+<div class="geoTop" id="geoAA" hidden><label>Angle A <input id="aaA" type="range" min="15" max="140" value="55"><output>55°</output></label><label>Angle B <input id="aaB" type="range" min="15" max="110" value="65"><output>65°</output></label><label>Second base <input id="aaScale" type="range" min=".4" max="1.8" step=".05" value="1.5"><output>1.5×</output></label></div><div class="geoStage"><svg id="geoBoard" viewBox="0 0 900 520" aria-label="Interactive triangle. Drag the vertices or hinged rods." role="group"></svg><div id="geoInfo" aria-live="polite"></div></div>`;
 legacyRoot.after(lab);
 const board=$('#geoBoard'),measure=$('#geoMeasure'),grid=$('#geoGrid'),action=$('#geoAction'),info=$('#geoInfo');
 const state={space:'overlay',kind:'sum',vertices:[P(240,335),P(660,335),P(420,105)],lengths:[12,9,8],hinges:[-1.0,-2.1],progress:0,explain:false};
-let drag=null,animation=0;
+let drag=null,animation=0; const aa={a:55,b:65,k:1.5,t:0}; let highlight=true;
 const base=()=>[P(450-state.lengths[0]*rodScale()/2,240),P(450+state.lengths[0]*rodScale()/2,240)];
 function angles(v){return v.map((p,i)=>{const a=v[(i+1)%3],b=v[(i+2)%3],u=P(a.x-p.x,a.y-p.y),w=P(b.x-p.x,b.y-p.y);return Math.acos(clamp((u.x*w.x+u.y*w.y)/(Math.hypot(u.x,u.y)*Math.hypot(w.x,w.y)||1),-1,1));})}
 function wedgeParams(v,i){const p=v[i],a=v[(i+1)%3],b=v[(i+2)%3];let start=Math.atan2(a.y-p.y,a.x-p.x),end=Math.atan2(b.y-p.y,b.x-p.x);let d=(end-start+Math.PI*3)%(2*Math.PI)-Math.PI;if(d<0){start=end;d=-d}return {start,d}}
@@ -968,7 +968,35 @@ if(measure.checked)txt(board,650,482,fmt(l[0])+' + '+fmt(l[1])+(gap>0?' > ':gap<
 }
 info.textContent=state.explain?(gap>0?'The two shorter rods together are longer than the longest. A triangle can close.':gap===0?'The rods can meet only in a straight line. There is no enclosed triangle.':'The two shorter rods together cannot reach the length of the longest. No triangle can close.'):(joined?'The endpoints meet. Change a rod length or pull a hinge apart.':'Swing the two hinged rods by dragging their tips. Change their lengths and see whether they can meet.');
 }
-function render(){board.replaceChildren();drawGrid();if(state.kind==='sum')drawSum();else drawInequality()}
+function drawOpposite(){
+const v=state.vertices,as=angles(v),lengths=v.map((p,i)=>dist(v[(i+1)%3],v[(i+2)%3])),max=Math.max(...lengths);
+node('polygon',{points:v.map(p=>p.x+','+p.y).join(' '),fill:'#eef4f7',stroke:'none'},board);
+v.forEach((p,i)=>{const active=highlight&&max-lengths[i]<.7,c=active?'#167da1':'#8b9ca7',a=v[(i+1)%3],b=v[(i+2)%3],w=wedgeParams(v,i);
+line(a,b,c,active?8:4);wedge(p,w.start,w.d,43,c);
+if(measure.checked){const mid=w.start+w.d/2;txt(board,p.x+70*Math.cos(mid),p.y+70*Math.sin(mid)+5,fmt(as[i]/rad)+'°');const center=P((a.x+b.x)/2,(a.y+b.y)/2),centroid=P((v[0].x+v[1].x+v[2].x)/3,(v[0].y+v[1].y+v[2].y)/3),d=dist(center,centroid)||1;txt(board,center.x+20*(center.x-centroid.x)/d,center.y+20*(center.y-centroid.y)/d+5,fmt(lengths[i]/40));}
+});
+v.forEach((p,i)=>handle(p,i,colors[i],['A','B','C'][i]));
+info.textContent=highlight?'Drag a vertex. The longest side and its opposite largest angle highlight together. Tied longest sides share the highlight.':'Drag the vertices and predict which angle is opposite the longest side.';
+}
+function aaShape(a,b){const A=a*rad,B=b*rad,C=Math.PI-A-B,q=Math.sin(B)/Math.sin(C);return P(q*Math.cos(A),-q*Math.sin(A))}
+function drawAA(){
+const p=aaShape(aa.a,aa.b),k=aa.k;
+const unit=Math.min(200,340/(Math.max(1,p.x)-Math.min(0,p.x))/Math.max(1,k),290/(-p.y*Math.max(1,k)));
+[1,k].forEach((factor,i)=>{
+const L=unit*factor,mid=i?675:225,lo=Math.min(0,p.x),hi=Math.max(1,p.x),a=P(mid-L*(lo+hi)/2,405),b=P(a.x+L,a.y),c=P(a.x+L*p.x,a.y+L*p.y);
+const t=aa.t,frac=.22+.78*t;
+const u=P(lerp(a.x,c.x,frac),lerp(a.y,c.y,frac)),v=P(lerp(b.x,c.x,frac),lerp(b.y,c.y,frac));
+if(t>.99)node('polygon',{points:[a,b,c].map(p=>p.x+','+p.y).join(' '),fill:'#eaf3f7',stroke:'none'},board);
+line(a,b,'#547386',4);line(a,u,colors[0],4);line(b,v,colors[1],4);
+const vs=[a,b,c];[0,1].forEach(j=>{const w=wedgeParams(vs,j);wedge(vs[j],w.start,w.d,Math.min(30,L*.2),colors[j]);});
+if(t>.99){const w=wedgeParams(vs,2);wedge(c,w.start,w.d,Math.min(30,L*.2),colors[2]);}
+[a,b,...(t>.99?[c]:[])].forEach((q,j)=>{node('circle',{cx:q.x,cy:q.y,r:5,fill:'#111'},board);txt(board,q.x,q.y+(j===2?-13:22),['A','B','C'][j]+(i?'′':''));});
+if(measure.checked){txt(board,mid,455,'Base: '+fmt(10*factor));txt(board,mid,478,aa.a+'°  ·  '+aa.b+'°'+(t>.99?'  ·  '+(180-aa.a-aa.b)+'°':''));}
+txt(board,mid,55,i?'Second triangle':'First triangle',{class:'big'});
+});
+info.textContent=aa.t>.99?'Two matching angles determine the third angle. Change the second base: the triangles stay similar.':'Set two matching angles and different base lengths. Extend the rays to see where they meet.';
+}
+function render(){board.replaceChildren();drawGrid();if(state.kind==='sum')drawSum();else if(state.kind==='inequality')drawInequality();else if(state.kind==='opposite')drawOpposite();else drawAA()}
 function animate(from,to,apply,duration=550){
 cancelAnimationFrame(animation);const start=performance.now();
 function frame(now){const f=clamp((now-start)/duration,0,1),e=f*f*(3-2*f);apply(from.map((v,i)=>lerp(v,to[i],e)));render();if(f<1)animation=requestAnimationFrame(frame)}animation=requestAnimationFrame(frame);
@@ -976,18 +1004,20 @@ function frame(now){const f=clamp((now-start)/duration,0,1),e=f*f*(3-2*f);apply(
 function tryClose(){state.explain=true;animate(state.hinges.slice(),closeSolution(),v=>state.hinges=v)}
 function reset(){cancelAnimationFrame(animation);state.vertices=[P(240,335),P(660,335),P(420,105)];state.lengths=[12,9,8];state.hinges=[-1,-2.1];state.progress=0;state.explain=false;syncLengths();action.textContent=state.kind==='sum'?'Bring angles together':'Compare lengths';render()}
 function syncLengths(){lab.querySelectorAll('[data-length]').forEach(n=>{n.value=state.lengths[+n.dataset.length];n.nextElementSibling.value=fmt(+n.value)})}
-function setKind(kind){cancelAnimationFrame(animation);state.kind=kind;drag=null;lab.querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===kind)));$('#geoLengthBar').hidden=kind==='sum';action.textContent=kind==='sum'?(state.progress>.5?'Return angles':'Bring angles together'):(state.explain?'Hide comparison':'Compare lengths');render()}
+function setKind(kind){cancelAnimationFrame(animation);state.kind=kind;drag=null;lab.querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===kind)));$('#geoLengthBar').hidden=kind!=='inequality';$('#geoAA').hidden=kind!=='aa';action.textContent=kind==='sum'?(state.progress>.5?'Return angles':'Bring angles together'):kind==='inequality'?(state.explain?'Hide comparison':'Compare lengths'):kind==='opposite'?(highlight?'Hide highlight':'Show highlight'):(aa.t>.5?'Open rays':'Close triangles');render()}
 nav.addEventListener('click',e=>{const b=e.target.closest('[data-space]');if(!b)return;state.space=b.dataset.space;const old=state.space==='overlay';legacyRoot.hidden=!old;[legacyMode,legacyActions,legacyMore].forEach(n=>n.hidden=!old);lab.hidden=old;nav.querySelectorAll('button').forEach(n=>n.setAttribute('aria-pressed',String(n===b)));if(!old)render();else{cancelAnimationFrame(animation);drag=null;}});
 lab.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>setKind(b.dataset.kind));
 measure.onchange=grid.onchange=render;
-action.onclick=()=>{if(state.kind==='sum'){const end=action.textContent==='Return angles'?0:1;action.textContent=end?'Return angles':'Bring angles together';animate([state.progress],[end],v=>state.progress=v[0])}else{state.explain=!state.explain;action.textContent=state.explain?'Hide comparison':'Compare lengths';render()}};
+action.onclick=()=>{if(state.kind==='opposite'){highlight=!highlight;action.textContent=highlight?'Hide highlight':'Show highlight';render();return}if(state.kind==='aa'){const end=action.textContent==='Open rays'?0:1;action.textContent=end?'Open rays':'Close triangles';animate([aa.t],[end],v=>aa.t=v[0]);return}if(state.kind==='sum'){const end=action.textContent==='Return angles'?0:1;action.textContent=end?'Return angles':'Bring angles together';animate([state.progress],[end],v=>state.progress=v[0])}else{state.explain=!state.explain;action.textContent=state.explain?'Hide comparison':'Compare lengths';render()}};
 $('#geoTry').onclick=()=>{tryClose();action.textContent='Hide comparison'};
-$('#geoReset').onclick=reset;
+$('#geoReset').onclick=()=>{if(state.kind==='aa'){Object.assign(aa,{a:55,b:65,k:1.5,t:0});syncAA();}if(state.kind==='opposite')highlight=true;reset();setKind(state.kind)};
+function syncAA(){for(const [id,key,suffix] of [['aaA','a','°'],['aaB','b','°'],['aaScale','k','×']]){const n=$('#'+id);n.value=aa[key];n.nextElementSibling.value=fmt(aa[key])+suffix;}}
+for(const [id,key] of [['aaA','a'],['aaB','b'],['aaScale','k']]){$('#'+id).oninput=e=>{aa[key]=+e.target.value;if(key==='a')aa.b=Math.min(aa.b,165-aa.a);if(key==='b')aa.a=Math.min(aa.a,165-aa.b);syncAA();render()}}
 lab.querySelectorAll('[data-length]').forEach(n=>n.oninput=()=>{cancelAnimationFrame(animation);state.lengths[+n.dataset.length]=+n.value;n.nextElementSibling.value=fmt(+n.value);render()});
 function cursor(e){const p=board.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(board.getScreenCTM().inverse())}
 board.addEventListener('pointerdown',e=>{const n=e.target.closest('[data-handle]');if(!n)return;cancelAnimationFrame(animation);drag={id:+n.dataset.handle,pointer:e.pointerId};board.setPointerCapture(e.pointerId);e.preventDefault()});
 board.addEventListener('pointermove',e=>{if(!drag||drag.pointer!==e.pointerId)return;const p=cursor(e);
-if(state.kind==='sum'){
+if(state.kind==='sum'||state.kind==='opposite'){
 let x=clamp(p.x,95,805),y=clamp(p.y,65,385);
 if(grid.checked){x=10+Math.round((x-10)/20)*20;y=5+Math.round((y-5)/20)*20}
 const v=state.vertices.slice();v[drag.id]=P(x,y);
