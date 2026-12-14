@@ -30,8 +30,8 @@ style.textContent=`
 #geoBoard text{font:600 15px system-ui,sans-serif;fill:#435b6b;pointer-events:none}
 #geoBoard .big{font-size:22px;font-weight:700}
 #geoBoard .small{font-size:12px}
-#geoBoard .handle{cursor:grab;pointer-events:all;stroke:#fff;stroke-width:3}
-#geoBoard .handle:active{cursor:grabbing}
+#geoBoard .geoVertex{cursor:grab;pointer-events:all;fill:#111;stroke:#111;stroke-width:1}
+#geoBoard .geoVertex:active{cursor:grabbing}
 #geoInfo{padding:10px 15px;border-top:1px solid #e5edf2;color:#567182;font-size:13px;min-height:42px}
 .geoLengths{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.geoLengths input{width:100px}
 .geoLengths output{min-width:30px;font-variant-numeric:tabular-nums}
@@ -70,7 +70,7 @@ node('path',{d:'M'+p.x+' '+p.y+' L'+a.x+' '+a.y+' A'+r+' '+r+' 0 0 1 '+b.x+' '+b
 function line(a,b,color='#456172',width=4,extra={}){node('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:color,'stroke-width':width,'stroke-linecap':'round',...extra},board)}
 function handle(p,id,color,label){
 node('circle',{cx:p.x,cy:p.y,r:19,fill:'transparent','data-handle':id,style:'cursor:grab'},board);
-node('circle',{cx:p.x,cy:p.y,r:8,fill:color,class:'handle','data-handle':id},board);
+node('circle',{cx:p.x,cy:p.y,r:5.8,fill:'#111',class:'geoVertex','data-handle':id},board);
 if(label)txt(board,p.x,p.y-17,label);
 }
 function drawGrid(){if(!grid.checked)return;for(let x=10;x<900;x+=20)line(P(x,0),P(x,520),'#eaf0f4',1);for(let y=5;y<520;y+=20)line(P(0,y),P(900,y),'#eaf0f4',1)}
@@ -109,8 +109,8 @@ if(!joined)line(c,d,'#a0aeb8',2,{'stroke-dasharray':'5 6'});
 if(measure.checked){
 [[a,b,0],[a,c,1],[b,d,2]].forEach(([u,v,i])=>txt(board,(u.x+v.x)/2,(u.y+v.y)/2+(i===0?25:-14),fmt(state.lengths[i])));
 }
-node('circle',{cx:a.x,cy:a.y,r:7,fill:'#fff',stroke:colors[0],'stroke-width':3},board);
-node('circle',{cx:b.x,cy:b.y,r:7,fill:'#fff',stroke:colors[0],'stroke-width':3},board);
+node('circle',{cx:a.x,cy:a.y,r:5.8,fill:'#111',stroke:'#111','stroke-width':1},board);
+node('circle',{cx:b.x,cy:b.y,r:5.8,fill:'#111',stroke:'#111','stroke-width':1},board);
 handle(c,0,colors[1],'');handle(d,1,colors[2],'');
 if(state.explain){
 const x=110,y=465,s=26;
