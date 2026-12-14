@@ -51,16 +51,16 @@ lab.innerHTML=`
 <button id="geoAction">Bring angles together</button><button id="geoReset">Reset</button>
 </div>
 <div class="geoTop" id="geoLengthBar" hidden><div class="geoLengths">
-<label>Base <input data-length="0" type="range" min="1" max="9" step=".1" value="6"><output>6</output></label>
-<label>Left <input data-length="1" type="range" min="1" max="9" step=".1" value="5"><output>5</output></label>
-<label>Right <input data-length="2" type="range" min="1" max="9" step=".1" value="4"><output>4</output></label>
+<label>Base <input data-length="0" type="range" min="1" max="30" step=".1" value="12"><output>12</output></label>
+<label>Left <input data-length="1" type="range" min="1" max="20" step=".1" value="9"><output>9</output></label>
+<label>Right <input data-length="2" type="range" min="1" max="20" step=".1" value="8"><output>8</output></label>
 </div><span class="grow"></span><button id="geoTry">Try closing</button></div>
 <div class="geoStage"><svg id="geoBoard" viewBox="0 0 900 520" aria-label="Interactive triangle. Drag the vertices or hinged rods." role="group"></svg><div id="geoInfo" aria-live="polite"></div></div>`;
 legacyRoot.after(lab);
 const board=$('#geoBoard'),measure=$('#geoMeasure'),grid=$('#geoGrid'),action=$('#geoAction'),info=$('#geoInfo');
-const state={space:'overlay',kind:'sum',vertices:[P(240,335),P(660,335),P(420,105)],lengths:[6,5,4],hinges:[-1.0,-2.1],progress:0,explain:false};
+const state={space:'overlay',kind:'sum',vertices:[P(240,335),P(660,335),P(420,105)],lengths:[12,9,8],hinges:[-1.0,-2.1],progress:0,explain:false};
 let drag=null,animation=0;
-const scale=24,base=()=>[P(450-state.lengths[0]*scale/2,240),P(450+state.lengths[0]*scale/2,240)];
+const base=()=>[P(450-state.lengths[0]*rodScale()/2,240),P(450+state.lengths[0]*rodScale()/2,240)];
 function angles(v){return v.map((p,i)=>{const a=v[(i+1)%3],b=v[(i+2)%3],u=P(a.x-p.x,a.y-p.y),w=P(b.x-p.x,b.y-p.y);return Math.acos(clamp((u.x*w.x+u.y*w.y)/(Math.hypot(u.x,u.y)*Math.hypot(w.x,w.y)||1),-1,1));})}
 function wedgeParams(v,i){const p=v[i],a=v[(i+1)%3],b=v[(i+2)%3];let start=Math.atan2(a.y-p.y,a.x-p.x),end=Math.atan2(b.y-p.y,b.x-p.x);let d=(end-start+Math.PI*3)%(2*Math.PI)-Math.PI;if(d<0){start=end;d=-d}return {start,d}}
 function wedge(p,start,d,r,color,opacity=1){
@@ -93,7 +93,8 @@ handle(p,i,colors[i],['A','B','C'][i]);
 if(t>.98){txt(board,450,494,measure.checked?'180°':'A straight angle',{class:'big'});}
 info.textContent=t>.98?'The three corners fit together to form a straight angle. Drag a vertex to explore another triangle.':'Drag any corner. Change the triangle without changing the relationship among its angles.';
 }
-function tips(){const [a,b]=base(),l=state.lengths;return [P(a.x+l[1]*scale*Math.cos(state.hinges[0]),a.y+l[1]*scale*Math.sin(state.hinges[0])),P(b.x+l[2]*scale*Math.cos(state.hinges[1]),b.y+l[2]*scale*Math.sin(state.hinges[1]))]}
+function rodScale(){const [b,l,r]=state.lengths;return Math.min(42,410/(b/2+Math.max(l,r)),205/Math.max(l,r));}
+function tips(){const [a,b]=base(),l=state.lengths;return [P(a.x+l[1]*rodScale()*Math.cos(state.hinges[0]),a.y+l[1]*rodScale()*Math.sin(state.hinges[0])),P(b.x+l[2]*rodScale()*Math.cos(state.hinges[1]),b.y+l[2]*rodScale()*Math.sin(state.hinges[1]))]}
 function closeSolution(){
 const [b,l,r]=state.lengths;
 const c=clamp((b*b+l*l-r*r)/(2*b*l),-1,1);
@@ -113,7 +114,7 @@ node('circle',{cx:a.x,cy:a.y,r:5.8,fill:'#111',stroke:'#111','stroke-width':1},b
 node('circle',{cx:b.x,cy:b.y,r:5.8,fill:'#111',stroke:'#111','stroke-width':1},board);
 handle(c,0,colors[1],'');handle(d,1,colors[2],'');
 if(state.explain){
-const x=110,y=465,s=26;
+const x=65,y=465,s=Math.min(35,490/Math.max(l[2],l[0]+l[1]));
 line(P(x,y),P(x+l[2]*s,y),colors[order[2]],7);
 line(P(x,y+27),P(x+l[0]*s,y+27),colors[order[0]],7);
 line(P(x+l[0]*s,y+27),P(x+(l[0]+l[1])*s,y+27),colors[order[1]],7);
@@ -127,7 +128,7 @@ cancelAnimationFrame(animation);const start=performance.now();
 function frame(now){const f=clamp((now-start)/duration,0,1),e=f*f*(3-2*f);apply(from.map((v,i)=>lerp(v,to[i],e)));render();if(f<1)animation=requestAnimationFrame(frame)}animation=requestAnimationFrame(frame);
 }
 function tryClose(){state.explain=true;animate(state.hinges.slice(),closeSolution(),v=>state.hinges=v)}
-function reset(){cancelAnimationFrame(animation);state.vertices=[P(240,335),P(660,335),P(420,105)];state.lengths=[6,5,4];state.hinges=[-1,-2.1];state.progress=0;state.explain=false;syncLengths();action.textContent=state.kind==='sum'?'Bring angles together':'Compare lengths';render()}
+function reset(){cancelAnimationFrame(animation);state.vertices=[P(240,335),P(660,335),P(420,105)];state.lengths=[12,9,8];state.hinges=[-1,-2.1];state.progress=0;state.explain=false;syncLengths();action.textContent=state.kind==='sum'?'Bring angles together':'Compare lengths';render()}
 function syncLengths(){lab.querySelectorAll('[data-length]').forEach(n=>{n.value=state.lengths[+n.dataset.length];n.nextElementSibling.value=fmt(+n.value)})}
 function setKind(kind){cancelAnimationFrame(animation);state.kind=kind;drag=null;lab.querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===kind)));$('#geoLengthBar').hidden=kind==='sum';action.textContent=kind==='sum'?(state.progress>.5?'Return angles':'Bring angles together'):(state.explain?'Hide comparison':'Compare lengths');render()}
 nav.addEventListener('click',e=>{const b=e.target.closest('[data-space]');if(!b)return;state.space=b.dataset.space;const old=state.space==='overlay';legacyRoot.hidden=!old;[legacyMode,legacyActions,legacyMore].forEach(n=>n.hidden=!old);lab.hidden=old;nav.querySelectorAll('button').forEach(n=>n.setAttribute('aria-pressed',String(n===b)));if(!old)render();else{cancelAnimationFrame(animation);drag=null;}});
